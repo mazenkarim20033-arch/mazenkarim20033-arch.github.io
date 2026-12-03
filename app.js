@@ -17,7 +17,7 @@
       ${featured && p.pipeline.length ? pipeline(p.pipeline) : ""}
       <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       ${p.links && (p.links.live || p.links.github) ? `<div class="card-actions">
-        ${p.links.live ? `<a class="btn btn-primary btn-sm btn-live" href="${esc(p.links.live)}" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Live demo ↗</a>` : ""}
+        ${p.links.live ? `<a class="btn btn-primary btn-sm btn-live" href="${esc(p.links.live)}" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>${esc(p.links.liveLabel || "Live demo")} ↗</a>` : ""}
         ${p.links.github ? `<a class="btn btn-ghost btn-sm" href="${esc(p.links.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
       </div>` : ""}
       <span class="more">Case study →</span>
@@ -38,12 +38,13 @@
       ${p.status === "next" ? '<span class="badge">Next up</span>' : ""}
       <h2 id="m-title">${esc(p.title)}</h2>
       <p class="m-lead">${esc(p.tagline)}</p>
+      ${p.media && p.media.length ? `<div class="shots">${p.media.map((m) => `<figure><img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy"><figcaption>${esc(m.caption)}</figcaption></figure>`).join("")}</div>` : ""}
       ${p.pipeline.length ? `<h4>How it works</h4>${pipeline(p.pipeline)}` : ""}
       ${p.sections.map((s) => `<h4>${esc(s.h)}</h4><p>${esc(s.t)}</p>`).join("")}
       <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       ${links.github || links.live ? `<div class="hero-actions">
         ${links.github ? `<a class="btn btn-ghost" href="${esc(links.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
-        ${links.live ? `<a class="btn btn-primary" href="${esc(links.live)}" target="_blank" rel="noopener">Live demo</a>` : ""}
+        ${links.live ? `<a class="btn btn-primary" href="${esc(links.live)}" target="_blank" rel="noopener">${esc(links.liveLabel || "Live demo")}</a>` : ""}
       </div>` : ""}`;
     modal.showModal();
     body.scrollTop = 0;

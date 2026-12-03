@@ -1,6 +1,8 @@
 // Edit this file to add or change projects. Everything on the page is generated from it.
 // status: "shipped" = finished project, "next" = planned (shown with a "Next up" badge).
 // links: add { github: "https://...", live: "https://..." } only where they exist; buttons appear automatically.
+// links.liveLabel changes the live button's text. media: optional phone screenshots shown at the top of the case study.
+// The Tably friends' page demo is built from ./tably-demo-src (see its README.md); the built files are in ./tably.
 
 window.FEATURED = [
   {
@@ -59,6 +61,30 @@ window.FEATURED = [
       { h: "Try it", t: "Open the live demo and use the Simulation lab: pick Evaluation mode to see the prediction, its interval and the ground truth side by side, or Blind mode to see only what an operator would. The repository has the case study, model card, dataset card, limitations, an interview guide, 200 automated tests and a generated report with every number traced to a run record." }
     ],
     links: { github: "https://github.com/mazenkarim20033-arch/sentinel-predictive-maintenance", live: "https://mazenkarim20033-arch.github.io/sentinel-predictive-maintenance/" }
+  },
+  {
+    id: "tably",
+    status: "shipped",
+    title: "Tably: scan a receipt, share a link, friends pick what they ordered",
+    tagline: "A phone app for splitting restaurant bills in Egypt. It reads a receipt on the phone, checks that the numbers add up, and gives friends a link where each person claims their items without installing anything or making an account. English and right-to-left Arabic.",
+    metric: "Exact receipt reads: 38% to 85.8% on a synthetic test set (real-receipt accuracy not yet measured)",
+    media: [
+      { src: "img/tably-claim.jpg", w: 488, h: 975, alt: "The friends' page on a phone: a list of receipt items with who claimed each one, and a bar at the bottom showing what you owe and a Pay button.", caption: "Friends tap what they ordered; the total updates." },
+      { src: "img/tably-pay.jpg", w: 488, h: 975, alt: "A pay sheet listing three ways to pay the host: InstaPay, Telda and cash.", caption: "Pick how to pay the host." },
+      { src: "img/tably-arabic.jpg", w: 488, h: 975, alt: "The same page in Arabic, laid out right to left.", caption: "Arabic, right to left." }
+    ],
+    tags: ["TypeScript", "Expo / React Native", "Swift (Apple Vision)", "Cloudflare Workers + D1", "FastAPI (earlier backend)", "Receipt OCR", "Arabic / RTL"],
+    pipeline: ["Photo, read on the phone", "Layout rebuilt from word positions", "Several readings, the one that adds up wins", "Doubtful amounts shown for one-tap review", "Share link: friends claim items, creator confirms payments"],
+    sections: [
+      { h: "Problem", t: "Splitting a restaurant bill in Egypt means someone does the arithmetic by hand, then chases friends for money. Receipts are hard to read automatically: Arabic and English mixed, prices before names, weighed items, service charge and VAT lines, and scanners that misread a digit. A wrong total is worse than no total, because it is someone's money." },
+      { h: "What it does", t: "You photograph the receipt and the phone reads it with its own text recogniser. A reading engine rebuilds the table from word positions and tries several interpretations, and the one whose items add up to the printed totals wins. Amounts it is unsure about are marked with one-tap alternatives instead of being silently guessed. You share a link or QR code; friends open a web page, tap what they ordered, and see their total with tax, service and tip. They pay you by InstaPay, Telda, a wallet or cash, and you confirm what you see in your own bank." },
+      { h: "Key decisions", t: "All money is integer piastres, and splits use largest-remainder so the parts always sum exactly. Only the server computes totals. Two people cannot claim the same item: the first version of the backend (FastAPI) locks the item row, and a test with 12 simultaneous claims has exactly one winner. The current backend is a Cloudflare Worker with a D1 database that follows the same rules. Payments are manual on purpose: a payment counts as paid only when the creator confirms it, and nothing locks until someone taps I've paid. Share links carry 192-bit random tokens and the creator's key is a separate 256-bit token stored hashed. An optional AI check sends only thin strips of the doubtful rows, never the whole photo, accepts only answers that match a candidate the engine already had, and applies one only if it makes the items add up. It is off by default, capped per install and per month, and has an Undo." },
+      { h: "Measured results", t: "On a synthetic receipt set built from nine layout families, exact reads went from 38% with the first reader to 85.8% with the new engine. Layout rebuilding recovered 100% of 3,638 printed rows. The engine reads 11 hand-transcribed real Egyptian receipt layouts exactly when given clean text, and the median reading time was about 1 millisecond per receipt at the third milestone. These figures come from the repository's own documents; I have not re-run them on this machine." },
+      { h: "What went wrong", t: "The same person wrote the synthetic generator and the engine's rules, so the synthetic set flatters the engine, and the docs say so. A first round on four receipts scanned on my phone found a comma read as a dot, a name in an unexpected script that dropped a whole row, and blank quantity cells on weighed items. Three of the five problems were engine bugs, not misreads, and were fixed as general rules. A small open vision model I tried as a verifier copied whichever candidate it was shown instead of reading, so the verifier only accepts answers that pass the arithmetic." },
+      { h: "Limits", t: "Accuracy on real Apple Vision output is not yet measured: three of the four receipts in the first baseline were used while developing the engine, so they are not a held-out test, and the project's own plan asks for 30 or more unseen receipts. Android text reading (Google ML Kit) cannot read Arabic script. There are no user accounts, so losing the phone loses control of existing bills. Rate limits are per process. Automatic payments through a payment company are researched but not built. No penetration test or independent security review has been done, and it is not a certified financial product." },
+      { h: "Try it", t: "The scanning happens in the phone app, which needs an iPhone or Android phone, so it cannot run in a browser. The demo link opens the part that does: the friends' page, running on an invented bill with three friends already on it. Join with a name, tap items, watch your total change, open the pay menu, tap I've paid and undo it, and switch to Arabic. It uses the project's own page code and its own total-splitting code, with the server replaced by a small stand-in inside the page, so nothing leaves your browser and it resets on reload. The repository has the receipt-engine write-up, security notes, a payments page that separates what works from what does not, and the plan for a model-assisted scan." }
+    ],
+    links: { github: "https://github.com/mazenkarim20033-arch/tably", live: "https://mazenkarim20033-arch.github.io/tably/", liveLabel: "Try the friends' page" }
   }
 
 ];
