@@ -67,7 +67,7 @@ window.FEATURED = [
     status: "shipped",
     title: "Tably: scan a receipt, share a link, friends pick what they ordered",
     tagline: "A phone app for splitting restaurant bills in Egypt. It reads a receipt on the phone, checks that the numbers add up, and gives friends a link where each person claims their items without installing anything or making an account. English and right-to-left Arabic.",
-    metric: "Exact receipt reads: 38% to 85.8% on a synthetic test set (real-receipt accuracy not yet measured)",
+    metric: "Exact receipt reads: 38% to 85.8% on a synthetic test set",
     media: [
       { src: "img/tably-claim.jpg", w: 488, h: 975, alt: "The friends' page on a phone: a list of receipt items with who claimed each one, and a bar at the bottom showing what you owe and a Pay button.", caption: "Friends tap what they ordered; the total updates." },
       { src: "img/tably-pay.jpg", w: 488, h: 975, alt: "A pay sheet listing three ways to pay the host: InstaPay, Telda and cash.", caption: "Pick how to pay the host." },
