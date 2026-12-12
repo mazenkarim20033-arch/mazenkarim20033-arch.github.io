@@ -1,6 +1,6 @@
 (function () {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const all = [...window.FEATURED, ...window.EARLIER];
+  const all = [window.FLAGSHIP, ...window.FEATURED, ...window.EARLIER];
 
   const pipeline = (steps) =>
     `<ol class="pipe">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
@@ -25,6 +25,52 @@
 
   document.getElementById("featured").innerHTML = window.FEATURED.map((p) => card(p, true)).join("");
   document.getElementById("earlier").innerHTML = window.EARLIER.map((p) => card(p, false)).join("");
+
+  renderFlagship(window.FLAGSHIP);
+
+  function renderFlagship(p) {
+    const shot = (s) => `img/clickml/${s.src}.jpg`;
+    document.getElementById("flagship-body").innerHTML = `
+      <span class="metric">${esc(p.metric)}</span>
+      <h2>${esc(p.title)}</h2>
+      <p class="flag-lead">${esc(p.tagline)}</p>
+      <ol class="flag-steps">${p.steps.map((s) => `<li><strong>${esc(s.h)}</strong><span>${esc(s.t)}</span></li>`).join("")}</ol>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-live flag-live" href="${esc(p.links.live)}" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>${esc(p.links.liveLabel)} ↗</a>
+        <button type="button" class="btn btn-ghost card-hit-inline" data-id="${p.id}">Read the case study</button>
+      </div>
+      <div class="tour">
+        <div class="tour-tabs" role="tablist" aria-label="ClickML screenshots">${p.tour.map((s, i) => `<button type="button" role="tab" id="tab-${s.src}" aria-controls="tour-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(s.tab)}</button>`).join("")}</div>
+        <figure id="tour-panel" role="tabpanel">
+          <a id="tour-link" class="tour-frame" target="_blank" rel="noopener"><img id="tour-img" alt="" decoding="async"></a>
+          <figcaption><h3 id="tour-title"></h3><p id="tour-text"></p><span class="tour-hint">Select the picture to see it full size.</span></figcaption>
+        </figure>
+      </div>
+      <ul class="flag-features">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`;
+
+    const tabs = [...document.querySelectorAll(".tour-tabs button")];
+    const img = document.getElementById("tour-img");
+    function show(i) {
+      const s = p.tour[i];
+      tabs.forEach((t, n) => { t.setAttribute("aria-selected", n === i); t.tabIndex = n === i ? 0 : -1; });
+      document.getElementById("tour-panel").setAttribute("aria-labelledby", "tab-" + s.src);
+      img.width = s.w; img.height = s.h; img.src = shot(s); img.alt = `ClickML: ${s.h3}`;
+      const link = document.getElementById("tour-link");
+      link.href = shot(s); link.setAttribute("aria-label", `Open full-size screenshot: ${s.h3}`);
+      document.getElementById("tour-title").textContent = s.h3;
+      document.getElementById("tour-text").textContent = s.t;
+    }
+    const list = document.querySelector(".tour-tabs");
+    list.addEventListener("click", (e) => { const t = e.target.closest("button"); if (t) show(Number(t.dataset.i)); });
+    list.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = (tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length;
+      show(next); tabs[next].focus();
+    });
+    show(0);
+  }
 
   const modal = document.getElementById("modal");
   const body = document.getElementById("modal-body");
@@ -53,7 +99,7 @@
   }
 
   document.addEventListener("click", (e) => {
-    const hit = e.target.closest(".card-hit");
+    const hit = e.target.closest(".card-hit, .card-hit-inline");
     if (hit) open(hit.dataset.id);
     if (e.target === modal || e.target.closest("#close")) modal.close();
   });

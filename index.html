@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mazen Karim | Machine Learning &amp; LLM Applications</title>
-  <meta name="description" content="Mazen Karim builds and evaluates machine learning and LLM applications end to end, from systems built from scratch to working with Microsoft Azure. Based in Cairo, Egypt.">
+  <title>Mazen Karim | Machine Learning &amp; LLM Applications, creator of ClickML</title>
+  <meta name="description" content="Mazen Karim builds machine learning and LLM applications end to end. Flagship: ClickML, a free no-code way to build predictive models in your browser. Based in Cairo, Egypt.">
   <link rel="canonical" href="https://mazenkarim20033-arch.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mazen Karim">
   <meta property="og:url" content="https://mazenkarim20033-arch.github.io/">
   <meta property="og:title" content="Mazen Karim | Machine Learning &amp; LLM Applications">
-  <meta property="og:description" content="Machine learning systems, built to be measured and trusted. Projects: Procura AI (a procurement review assistant where a person always decides), Hindsight (sales forecasts with a measured track record, and order decisions you can review) and SENTINEL (predictive maintenance with an evaluation you can check).">
+  <meta property="og:description" content="Flagship: ClickML, the easiest and fastest way to build a predictive model, free and in your browser. Also Procura AI, Hindsight, SENTINEL and Tably.">
   <meta property="og:image" content="https://mazenkarim20033-arch.github.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,6 +28,7 @@
 <nav class="nav">
   <a class="nav-name" href="#top">Mazen Karim</a>
   <div class="nav-links">
+    <a href="#flagship">ClickML</a>
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
@@ -41,9 +42,10 @@
   <section class="hero">
     <p class="status">Machine learning &middot; LLM applications &middot; Microsoft Azure &middot; Cairo, Egypt</p>
     <h1>Machine learning systems, built to be measured and trusted.</h1>
-    <p class="lead">I design and evaluate machine learning and LLM applications end to end, from systems built from scratch to cloud platforms such as Microsoft Azure. My flagship project, Procura AI, is a procurement review assistant in which a person always decides, with every figure traced to a report file. Hindsight applies the same discipline to retail sales forecasts and the order decisions that follow, with Arabic and right-to-left support, and SENTINEL, a predictive-maintenance platform with calibrated uncertainty and a replay screen that hides the future, does the same for time-series sensor data.</p>
+    <p class="lead">I design and evaluate machine learning and LLM applications end to end. My flagship project, ClickML, lets anyone build a predictive model by clicking, free and in the browser. Alongside it: Procura AI, a procurement review assistant where a person always decides; Hindsight, sales forecasts with a measured track record; and SENTINEL, predictive maintenance with an evaluation you can check.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#work">See my work</a>
+      <a class="btn btn-primary" href="#flagship">See ClickML</a>
+      <a class="btn btn-ghost" href="#work">More work</a>
       <a class="btn btn-ghost" href="mazen-karim-cv.pdf?v=20261203b" target="_blank" rel="noopener">Open resume</a>
       <a class="btn btn-ghost" href="#contact">Get in touch</a>
     </div>
@@ -53,15 +55,20 @@
       <a href="mailto:mazen.karim.20033@gmail.com">Email</a>
     </p>
     <dl class="proof" aria-label="At a glance">
-      <div><dt>8</dt><dd>machine learning apps shipped end to end</dd></div>
-      <div><dt>169</dt><dd>automated tests in the flagship project</dd></div>
-      <div><dt>40</dt><dd>labelled evaluation scenarios, frozen before tuning</dd></div>
+      <div><dt>10</dt><dd>projects built end to end</dd></div>
+      <div><dt>506</dt><dd>automated tests in ClickML, the flagship</dd></div>
+      <div><dt>40</dt><dd>labelled scenarios in Procura AI, frozen before tuning</dd></div>
     </dl>
+  </section>
+
+  <section id="flagship" class="block flagship" aria-label="Flagship project: ClickML">
+    <p class="flag-eyebrow">Flagship project</p>
+    <div id="flagship-body"></div>
   </section>
 
   <section id="work" class="block">
     <div class="block-head">
-      <h2>Selected work</h2>
+      <h2>More work</h2>
       <p>Open a project for the full case study: problem, approach, decisions and results.</p>
     </div>
     <div class="grid" id="featured"></div>
@@ -76,11 +83,12 @@
       <div>
         <h3>Intern, BBI</h3>
         <ul>
-          <li>Built hands-on projects using Microsoft Azure (cloud) and Dataiku (data science platform).</li>
-          <li>Presented project results and solutions.</li>
-          <li>Applied data science and AI skills to practical, real-world use cases.</li>
+          <li>Designed and built, as sole developer, a grounded procurement assistant on Azure for a client's procurement department, using Azure OpenAI, AI Search, Document Intelligence and Blob Storage.</li>
+          <li>Kept approval thresholds, required fields and vendor blocks in ordinary code, so the model explains results and a person always decides.</li>
+          <li>Evaluated it with Azure AI Foundry: 97% overall (146 of 150 across 13 metrics) and 100% groundedness (10 of 10), and presented the results to the client.</li>
+          <li>Built further projects with Dataiku.</li>
         </ul>
-        <ul class="tags"><li>Microsoft Azure</li><li>Dataiku</li><li>Data science</li></ul>
+        <ul class="tags"><li>Azure OpenAI</li><li>Azure AI Search</li><li>Azure AI Foundry</li><li>Dataiku</li></ul>
       </div>
     </article>
   </section>
@@ -91,11 +99,11 @@
       <p>The tools I use to build, evaluate and ship machine learning.</p>
     </div>
     <div class="skills">
-      <div class="skill-group"><h3>Languages</h3><ul class="tags"><li>Python</li><li>SQL</li><li>C++</li><li>TypeScript</li></ul></div>
+      <div class="skill-group"><h3>Languages</h3><ul class="tags"><li>Python</li><li>SQL</li><li>C++</li><li>TypeScript</li><li>Swift</li></ul></div>
       <div class="skill-group"><h3>Machine learning</h3><ul class="tags"><li>scikit-learn</li><li>TensorFlow / Keras</li><li>Hugging Face</li><li>Computer vision (OpenCV)</li><li>Reinforcement learning (Gymnasium)</li><li>Model evaluation</li><li>LightGBM + PyTorch</li><li>Uncertainty (conformal prediction)</li><li>Time-series forecasting</li><li>SHAP explanations</li></ul></div>
       <div class="skill-group"><h3>LLMs and AI agents</h3><ul class="tags"><li>Retrieval (RAG)</li><li>Embeddings + pgvector</li><li>LLM APIs (Groq)</li><li>Evaluation harnesses</li></ul></div>
       <div class="skill-group"><h3>Cloud and data platforms</h3><ul class="tags"><li>Microsoft Azure</li><li>Dataiku</li><li>Power BI</li><li>PostgreSQL</li><li>SQL Server</li></ul></div>
-      <div class="skill-group"><h3>Data and apps</h3><ul class="tags"><li>Pandas</li><li>EDA</li><li>Feature engineering</li><li>Web scraping (BeautifulSoup)</li><li>FastAPI</li><li>React</li><li>Streamlit</li></ul></div>
+      <div class="skill-group"><h3>Data and apps</h3><ul class="tags"><li>Pandas</li><li>EDA</li><li>Feature engineering</li><li>Web scraping (BeautifulSoup)</li><li>FastAPI</li><li>React</li><li>React Native (Expo)</li><li>Streamlit</li></ul></div>
       <div class="skill-group"><h3>Tools</h3><ul class="tags"><li>Git + GitHub Actions</li><li>Docker</li><li>Jupyter / Colab</li><li>Kaggle</li><li>VS Code</li></ul></div>
     </div>
   </section>
@@ -119,7 +127,7 @@
       </div>
       <dl class="facts">
         <div><dt>Education</dt><dd>Bachelor of Artificial Intelligence<br><span>Galala University, Faculty of AI Science, 2023 to 2027</span></dd></div>
-        <div><dt>Certification</dt><dd>Data Science, Space Code<br><span>On-site program: Python, machine learning, data preprocessing, visualization</span></dd></div>
+        <div><dt>Certifications</dt><dd>Data Science Diploma (Machine Learning &amp; AI)<br><span>Space Code Academy, credential 00692</span><br>Advanced Data Analysis<br><span>Space Code Academy, credential 00634</span><br>Artificial Intelligence Internship certificate<br><span>BBI</span></dd></div>
         <div><dt>Languages</dt><dd>Arabic (native), English (fluent)</dd></div>
         <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
       </dl>
