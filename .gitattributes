@@ -1,0 +1,2 @@
+# Git must never rewrite line endings inside these files
+*.pdf binary
