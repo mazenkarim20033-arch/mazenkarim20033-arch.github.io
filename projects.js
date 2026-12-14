@@ -10,11 +10,11 @@ window.FLAGSHIP = {
   id: "clickml",
   status: "shipped",
   title: "ClickML: the easiest and fastest way to build a predictive model",
-  tagline: "Put in your data, pick the column you want predicted and press Train. ClickML tries the algorithms for you, checks whether the model is only memorising, and gives you something you can use straight away. No code, no install, no account, and your data never leaves your browser.",
+  tagline: "Pick your data, choose the column you want predicted and press Train. ClickML tries the algorithms for you, checks whether the model is only memorising, and gives you something you can use straight away. No code, no install, no account. The free demo runs on sample datasets, entirely in your browser.",
   metric: "From data to a tested model in three clicks",
-  links: { live: "https://clickml.mazen-karim-20033.workers.dev", liveLabel: "Try ClickML free" },
+  links: { live: "https://clickml.mazen-karim-20033.workers.dev", liveLabel: "Try the free demo" },
   steps: [
-    { h: "Pick your data", t: "Upload a CSV or start with a sample." },
+    { h: "Pick your data", t: "A CSV file. The online demo comes with sample datasets." },
     { h: "Pick what to predict", t: "A yes/no, a category or a number. ClickML works out which." },
     { h: "Press Train", t: "It compares algorithms, keeps the best and says how far to trust it." }
   ],
@@ -37,11 +37,11 @@ window.FLAGSHIP = {
   pipeline: ["Your CSV", "Clean and reshape", "Auto ML or your own network", "Train vs test check", "Save and predict"],
   sections: [
     { h: "Problem", t: "Building a predictive model usually means writing code, installing libraries and knowing which of dozens of algorithms to try, and the tools that hide all that often hide whether the result can be trusted. I wanted someone with a spreadsheet and a question to get an honest answer in minutes." },
-    { h: "What it does", t: "You upload data, look at it, clean it, train and tune models, and use them, all by clicking. It covers classification, regression, forecasting, clustering, anomaly detection and dimensionality reduction. Everything can be done as a visual flow or through shorter guided pages (the Lab and NN Studio)." },
+    { h: "What it does", t: "You bring in a table, look at it, clean it, train and tune models, and use them, all by clicking. It covers classification, regression, forecasting, clustering, anomaly detection and dimensionality reduction. Everything can be done as a visual flow or through shorter guided pages (the Lab and NN Studio)." },
     { h: "Key decisions", t: "A flow is plain JSON and every step is one Python class in a registry, so adding a step needs no change to the runner, the API or the interface. Results are cached by what went into them, so only changed steps run again. The free edition runs the unchanged FastAPI backend inside the page with Pyodide: there is no server to pay for and no data to protect, because it never leaves the device and is cleared when the tab closes. Test rows are held back, and every model is graded by the gap between training and new rows." },
     { h: "Measured results", t: "On the 891-row Titanic sample, Thorough mode compared 14 algorithms in under a minute on my laptop. The one it kept scored 83% on rows it never trained on, against 85% on its training rows. 424 backend and 82 frontend tests pass." },
     { h: "What went wrong", t: "Models trained on the Titanic names and ticket numbers looked nearly perfect on training rows and about 84% on test rows: they were memorising. That led to the train-versus-test columns and the fit badge. Dropout needed PyTorch, which cannot run in a browser, so I wrote the dropout training loop in NumPy. An early browser version kept data after the tab closed; it now keeps nothing." },
-    { h: "Limits", t: "The first visit downloads about 35 MB. The free edition is held in the tab's memory, so it suits small and medium tables and clears when you close it. Python steps, AI steps and schedules need the self-hosted server edition. The best-scoring model can still be one that overfits; the badge says so and the others are one click away. Easy and fast are what it is designed for: I have not run a user study or timed it against other tools." },
+    { h: "Limits", t: "The first visit downloads about 35 MB. The public demo works with sample datasets only; uploading your own is turned off there. It is held in the tab's memory and clears when you close it. Python steps, AI steps and schedules need the self-hosted server edition. The best-scoring model can still be one that overfits; the badge says so and the others are one click away. Easy and fast are what it is designed for: I have not run a user study or timed it against other tools." },
     { h: "Try it", t: "Open ClickML, go to the Lab, pick the Titanic sample, choose Survived and press Train. Then try NN Studio, or open a template from the Flow page." }
   ]
 };
